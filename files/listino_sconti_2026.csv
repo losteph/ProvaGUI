@@ -1,0 +1,5 @@
+categoria,soglia_minima,sconto_pct
+Enterprise,500,10
+PMI,300,5
+PA,0,3
+Retail,1000,8

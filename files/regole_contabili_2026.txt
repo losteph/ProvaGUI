@@ -1,0 +1,9 @@
+REGOLE CHIUSURA CONTABILE Q1 2026
+1. Escludi le fatture con stato == 'ANNULLATA' oppure imponibile < 100.
+2. Passaggio intermedio (Join 1): unisci fatture filtrate e anagrafica_clienti.xlsx su 'id_cliente'.
+3. Passaggio finale (Join 2): unisci il risultato con listino_sconti_2026.csv su 'categoria'.
+   Se imponibile >= soglia_minima applica sconto_pct all'imponibile, altrimenti sconto_pct = 0.
+   Calcola imponibile_scontato e totale_ivato = round(imponibile_scontato * (1 + aliquota_iva / 100), 2).
+4. Aggrega per cliente (id_cliente, ragione_sociale, citta, categoria) con:
+   num_fatture, totale_imponibile_scontato, totale_ivato.
+   Ordina per totale_ivato decrescente.
